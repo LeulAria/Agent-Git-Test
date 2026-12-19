@@ -15,5 +15,7 @@ Case does not matter: "Milk" finds "milk".
 
 ## Tags
 
+Note ids are never reused, even after a delete.
+
 Notes can carry tags.
 Tags are case-insensitive.

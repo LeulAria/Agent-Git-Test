@@ -34,7 +34,8 @@ export class NoteStore {
 	async create({ title, body = '' }) {
 		const notes = await this.load();
 		const now = Date.now();
-		const note = { id: notes.length + 1, title, body, createdAt: now, updatedAt: now };
+		const id = notes.reduce((max, n) => Math.max(max, n.id), 0) + 1;
+		const note = { id, title, body, createdAt: now, updatedAt: now };
 		notes.push(note);
 		await this.save(notes);
 		return note;
