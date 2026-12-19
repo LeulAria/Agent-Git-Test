@@ -41,3 +41,11 @@ test('updates and deletes a note', async () => {
 	const removed = await fetch(`${app.url}/api/notes/${created.id}`, { method: 'DELETE' });
 	assert.equal(removed.status, 204);
 });
+
+test('limit returns exactly that many notes', async () => {
+	for (const title of ['One', 'Two', 'Three']) {
+		await postJson(`${app.url}/api/notes`, { title });
+	}
+	const list = await (await fetch(`${app.url}/api/notes?limit=2`)).json();
+	assert.equal(list.length, 2);
+});

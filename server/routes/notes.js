@@ -13,7 +13,7 @@ export function notesRoutes(router, store) {
 		}
 		const limit = Number(query.get('limit') ?? 0);
 		if (limit > 0) {
-			notes = notes.slice(0, limit + 1);
+			notes = notes.slice(0, limit);
 		}
 		sendJson(res, 200, notes.map(summary));
 	});
