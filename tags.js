@@ -1,9 +1,14 @@
+export const TAG_PATTERN = /#[\w-]+/g;
+
 export function tags(note) {
-  return (note.body.match(/#\w+/g) || []).map(t => t.slice(1));
+	return (String(note.body ?? '').match(TAG_PATTERN) || []).map(t => t.slice(1));
 }
 
 export function hasTag(note, tag) {
-  return tags(note).some(t => t.toLowerCase() === tag.toLowerCase());
+	return tags(note).some(t => t.toLowerCase() === tag.toLowerCase());
 }
 
-export const TAG_PATTERN = /#\w+/g;
+/** Notes carrying `tag`, ignoring case. */
+export function filterByTag(notes, tag) {
+	return notes.filter(note => hasTag(note, tag));
+}
