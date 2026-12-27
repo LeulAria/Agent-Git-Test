@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="color-scheme" content="dark">
+	<title>X/O</title>
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="xo.css">
+	<script type="module" src="xo.js"></script>
+</head>
+<body>
+	<main>
+		<h1><span class="x">X</span> / <span class="o">O</span></h1>
+
+		<dl class="score">
+			<div><dt class="x">X</dt><dd id="score-x">0</dd></div>
+			<div><dt>Draws</dt><dd id="score-draw">0</dd></div>
+			<div><dt class="o">O</dt><dd id="score-o">0</dd></div>
+		</dl>
+
+		<p id="turn" class="turn" aria-live="polite">X’s turn</p>
+
+		<div id="board" class="board" role="group" aria-label="Board. Use arrow keys to move and Enter to place a mark."></div>
+
+		<p id="banner" class="banner" role="status"></p>
+
+		<button type="button" id="new-round" class="new-round">New round</button>
+		<p class="hint">Arrow keys to move · Enter to place</p>
+	</main>
+</body>
+</html>

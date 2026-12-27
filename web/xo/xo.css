@@ -1,0 +1,121 @@
+:root {
+	--bg: #0f1218;
+	--panel: #181d27;
+	--hover: #212837;
+	--border: #2b3344;
+	--text: #e8ebf2;
+	--muted: #8d97ab;
+	--x: #5eead4;
+	--o: #fbbf6b;
+	font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+	color: var(--text);
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
+}
+
+main {
+	width: min(360px, calc(100vw - 32px));
+	padding: 24px 0;
+	text-align: center;
+}
+
+h1 {
+	margin: 0 0 20px;
+	font-size: 28px;
+	letter-spacing: 0.08em;
+}
+
+.x { color: var(--x); }
+.o { color: var(--o); }
+
+.score {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+	margin: 0 0 20px;
+}
+
+.score div {
+	padding: 8px;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+.score dt {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.score dd {
+	margin: 2px 0 0;
+	font-size: 24px;
+	font-variant-numeric: tabular-nums;
+}
+
+.turn {
+	height: 24px;
+	margin: 0 0 12px;
+	color: var(--muted);
+}
+
+.board {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 10px;
+}
+
+button {
+	font: inherit;
+	color: inherit;
+	background: var(--panel);
+	border: 1px solid var(--border);
+	cursor: pointer;
+}
+
+button:focus-visible {
+	outline: 3px solid var(--text);
+	outline-offset: 2px;
+}
+
+.cell {
+	aspect-ratio: 1;
+	padding: 0;
+	border-radius: 14px;
+	font-size: 56px;
+	font-weight: 700;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.cell:not([aria-disabled="true"]):hover { background: var(--hover); }
+.cell[aria-disabled="true"] { cursor: default; }
+
+.cell.win { border: 2px solid currentColor; }
+.cell.win.x { background: color-mix(in srgb, var(--x) 20%, var(--panel)); }
+.cell.win.o { background: color-mix(in srgb, var(--o) 20%, var(--panel)); }
+
+.banner {
+	height: 30px;
+	margin: 16px 0 12px;
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.new-round {
+	padding: 10px 24px;
+	border-radius: 999px;
+}
+
+.new-round:hover { background: var(--hover); }
+
+.hint {
+	margin: 16px 0 0;
+	font-size: 12px;
+	color: var(--muted);
+}
