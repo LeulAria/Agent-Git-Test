@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>X/O</title>
+	<link rel="stylesheet" href="/xo/xo.css">
+</head>
+<body>
+	<main class="game">
+		<h1><span class="x">X</span>/<span class="o">O</span></h1>
+
+		<dl class="score" aria-label="Score">
+			<div><dt>X wins</dt><dd id="score-x" class="x">0</dd></div>
+			<div><dt>Draws</dt><dd id="score-draw">0</dd></div>
+			<div><dt>O wins</dt><dd id="score-o" class="o">0</dd></div>
+		</dl>
+
+		<p id="turn" class="turn" aria-live="polite"></p>
+
+		<div id="board" class="board" role="group" aria-label="Board"></div>
+
+		<p id="banner" class="banner" role="status"></p>
+
+		<button type="button" id="new-round" class="new-round">New round</button>
+
+		<p class="hint">Arrow keys to move, Enter to place</p>
+	</main>
+	<script type="module" src="/xo/xo.js"></script>
+</body>
+</html>
