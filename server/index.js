@@ -7,6 +7,7 @@ import { createRouter } from './router.js';
 import { authRoutes } from './routes/auth.js';
 import { notesRoutes } from './routes/notes.js';
 import { statsRoutes } from './routes/stats.js';
+import { xoRoutes } from './routes/xo.js';
 import { serveStatic } from './static.js';
 
 export function createApp({ dataFile = process.env.NOTES_FILE ?? 'data/notes.json' } = {}) {
@@ -15,6 +16,7 @@ export function createApp({ dataFile = process.env.NOTES_FILE ?? 'data/notes.jso
 	notesRoutes(router, store);
 	statsRoutes(router, store);
 	authRoutes(router);
+	xoRoutes(router);
 
 	const server = http.createServer(async (req, res) => {
 		const started = Date.now();
@@ -39,7 +41,7 @@ export function createApp({ dataFile = process.env.NOTES_FILE ?? 'data/notes.jso
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-	const port = Number(process.env.PORT ?? 4310);
+	const port = Number(process.env.PORT ?? 3000);
 	const { server } = createApp();
 	server.listen(port, () => log.info(`Pulse Notes on http://localhost:${port}`));
 }
